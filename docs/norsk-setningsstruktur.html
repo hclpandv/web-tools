@@ -1,0 +1,1705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>Norsk i bevegelse – Norwegian Grammar Cheatsheet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --fg:#172033;
+  --mut:#687386;
+  --bd:#e2e6ed;
+  --accent:#2563eb;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --bg:#101722;
+  --card:#192331;
+  --fg:#e8edf5;
+  --mut:#a0aec0;
+  --bd:#303d4e;
+  --accent:#60a5fa;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#101722;
+    --card:#192331;
+    --fg:#e8edf5;
+    --mut:#a0aec0;
+    --bd:#303d4e;
+    --accent:#60a5fa;
+    color-scheme:dark;
+  }
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:15px/1.55 Inter,system-ui,sans-serif;
+}
+
+button,select {font:inherit}
+
+button {
+  cursor:pointer;
+  color:var(--fg);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:9px;
+  padding:8px 13px;
+}
+
+button:hover {border-color:var(--accent)}
+
+button:focus-visible,
+select:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+.wrap {
+  max-width:1120px;
+  margin:auto;
+  padding:24px;
+}
+
+header {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+
+h1 {
+  margin:0;
+  font-size:27px;
+  letter-spacing:-.8px;
+}
+
+h1 span {color:#dc2626}
+
+.subtitle {
+  color:var(--mut);
+  margin:3px 0 18px;
+}
+
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+select {
+  flex:1;
+  min-width:230px;
+  max-width:100%;
+  padding:10px 12px;
+  color:var(--fg);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:9px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:14px;
+  padding:17px;
+}
+
+.stage {
+  min-height:210px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:17px;
+}
+
+.sentence-line {
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:16px 10px;
+}
+
+.phrase {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+}
+
+.phrase-words {
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+  padding:0 2px 5px;
+  border-bottom:3px solid transparent;
+}
+
+.role-label {
+  font-size:12px;
+  font-weight:700;
+  color:white;
+  background:var(--role-color);
+  padding:3px 10px;
+  border-radius:6px;
+  white-space:nowrap;
+}
+
+.token {
+  --word-color:#64748b;
+  min-width:48px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  border:2px solid transparent;
+  background:transparent;
+  border-radius:11px;
+  padding:8px 9px;
+  transition:background .15s,border-color .15s,opacity .15s;
+}
+
+.token .word-link {
+  color:var(--word-color);
+  font-size:clamp(20px,4vw,30px);
+  font-weight:650;
+  line-height:1.2;
+  white-space:nowrap;
+  text-decoration:none;
+  border-bottom:1px dotted transparent;
+}
+
+.token .word-link:hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+.token .word-link:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:3px;
+}
+
+.token .chip {
+  background:var(--word-color);
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  border-radius:30px;
+  padding:3px 8px;
+  white-space:nowrap;
+}
+
+.token .english {
+  font-size:11px;
+  color:var(--mut);
+}
+
+.token.selected {
+  border-color:var(--word-color);
+  background:color-mix(in srgb,var(--word-color) 12%,var(--card));
+}
+
+.token.dim {opacity:.23}
+
+/* Word class colours */
+.pos-n {--word-color:#3b82f6}
+.pos-v {--word-color:#ef4444}
+.pos-adj {--word-color:#16a34a}
+.pos-adv {--word-color:#f97316}
+.pos-pron {--word-color:#a855f7}
+.pos-det {--word-color:#ca8a04}
+.pos-prep {--word-color:#0d9488}
+.pos-konj {--word-color:#64748b}
+.pos-sub {--word-color:#c026d3}
+.pos-inf {--word-color:#0891b2}
+.pos-int {--word-color:#e11d48}
+.pos-num {--word-color:#4f46e5}
+
+/* Sentence role colours */
+.role-S {--role-color:#2563eb}
+.role-V {--role-color:#dc2626}
+.role-O {--role-color:#16a34a}
+.role-A {--role-color:#f97316}
+.role-P {--role-color:#9333ea}
+.role-X {--role-color:#64748b}
+
+/* Sentence role view */
+.view-roles .token .chip,
+.view-roles .token .english {
+  display:none;
+}
+
+.view-roles .token {
+  background:transparent;
+  border-color:transparent;
+}
+
+.view-roles .token .word-link {
+  color:var(--fg);
+}
+
+.view-roles .phrase-words {
+  border-color:var(--role-color);
+}
+
+.view-roles .token.selected {
+  background:color-mix(in srgb,var(--role-color) 13%,var(--card));
+  border-color:var(--role-color);
+}
+
+.view-pos .role-label {display:none}
+
+.translation {
+  text-align:center;
+  font-size:16px;
+  color:var(--mut);
+  font-style:italic;
+  min-height:25px;
+}
+
+.view-buttons {
+  display:flex;
+  gap:6px;
+}
+
+.view-buttons button.active {
+  color:var(--accent);
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.audio-button {white-space:nowrap}
+
+.info-grid {
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:13px;
+  margin-top:13px;
+}
+
+.info-card h3 {
+  margin:0 0 8px;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--mut);
+}
+
+.info-card p {margin:7px 0}
+
+.info-word {
+  font-size:25px;
+  font-weight:700;
+}
+
+.info-tag {
+  display:inline-block;
+  margin-left:7px;
+  padding:3px 9px;
+  border-radius:30px;
+  background:var(--word-color);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+
+.info-muted {
+  color:var(--mut);
+  font-size:13px;
+}
+
+.section-heading {
+  margin:27px 0 8px;
+  font-size:18px;
+}
+
+.section-description {
+  color:var(--mut);
+  font-size:13px;
+  margin:0 0 12px;
+}
+
+.reference-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px;
+}
+
+.reference-card {
+  text-align:left;
+  border-left:5px solid var(--word-color);
+  padding:12px;
+}
+
+.reference-card.active {
+  background:color-mix(in srgb,var(--word-color) 12%,var(--card));
+}
+
+.reference-card strong {display:block}
+
+.reference-card small {color:var(--mut)}
+
+.reference-card p {
+  font-size:12px;
+  margin:6px 0;
+}
+
+.reference-card code {
+  font-size:12px;
+  color:var(--word-color);
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:12px 0;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  color:var(--mut);
+  border:1px solid var(--bd);
+  border-radius:20px;
+  padding:4px 8px;
+}
+
+.legend-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--dot);
+}
+
+footer {
+  color:var(--mut);
+  font-size:12px;
+  margin:30px 0 10px;
+}
+
+@media(max-width:720px) {
+  .wrap {padding:15px}
+  h1 {font-size:23px}
+  .info-grid {grid-template-columns:1fr}
+  .stage {padding:12px 7px}
+  .sentence-line {gap:12px 5px}
+  .token {min-width:39px;padding:7px 5px}
+  .token .word-link {font-size:21px}
+  .token .chip {font-size:10px;padding:3px 6px}
+  .token .english {font-size:10px}
+  .role-label {font-size:10px;padding:3px 7px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Norsk <span>i bevegelse</span></h1>
+    <div class="subtitle">Norwegian grammar cheatsheet · Ordklasser and setningsledd</div>
+  </div>
+  <button id="themeButton" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+</header>
+
+<div class="toolbar">
+  <select id="sentenceSelect" aria-label="Choose sentence"></select>
+  <button class="audio-button" id="audioButton">🔊 Lytt</button>
+</div>
+
+<div class="view-buttons">
+  <button id="wordView" class="active">Ordklasser</button>
+  <button id="roleView">Setningsledd</button>
+</div>
+
+<div class="legend" id="colourLegend">
+  <div class="legend-item"><span class="legend-dot" style="--dot:#3b82f6"></span>Substantiv</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#ef4444"></span>Verb</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#16a34a"></span>Adjektiv</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#f97316"></span>Adverb</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#a855f7"></span>Pronomen</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#ca8a04"></span>Determinativ</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#0d9488"></span>Preposisjon</div>
+  <div class="legend-item"><span class="legend-dot" style="--dot:#c026d3"></span>Subjunksjon</div>
+</div>
+
+<div id="stage" class="card stage view-pos" aria-live="polite"></div>
+
+<div class="info-grid">
+  <div class="card info-card" id="wordInfo">
+    <h3>Ord / Setningsledd</h3>
+    <p>Select a word or phrase to see its explanation.</p>
+  </div>
+  <div class="card info-card" id="grammarInfo">
+    <h3>Grammatikk</h3>
+    <p>Choose a sentence to see the grammar explanation.</p>
+  </div>
+</div>
+
+<h2 class="section-heading">Ordklassene – Parts of speech</h2>
+<p class="section-description">Click a word class to highlight matching words in the sentence.</p>
+<div class="reference-grid" id="referenceGrid"></div>
+
+<script id="sentenceData" type="application/json">
+[
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Jeg spiser ris.",
+    "english":"I eat rice.",
+    "tip":"Basic main-clause word order: subject + finite verb + object.",
+    "tokens":[
+      {"word":"Jeg","pos":"pron","role":"S","group":"subject"},
+      {"word":"spiser","pos":"v","role":"V","group":"verb"},
+      {"word":"ris.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Kari skriver et brev nå.",
+    "english":"Kari is writing a letter now.",
+    "tip":"The subject comes first in this main clause. The object is the complete noun phrase «et brev».",
+    "tokens":[
+      {"word":"Kari","pos":"n","role":"S","group":"subject"},
+      {"word":"skriver","pos":"v","role":"V","group":"verb"},
+      {"word":"et","pos":"det","role":"O","group":"object"},
+      {"word":"brev","pos":"n","role":"O","group":"object"},
+      {"word":"nå.","pos":"adv","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Nå skriver Kari et brev.",
+    "english":"Now Kari is writing a letter.",
+    "tip":"V2 rule: when a time adverbial comes first, the finite verb stays in second position and the subject follows it. This is inversion.",
+    "tokens":[
+      {"word":"Nå","pos":"adv","role":"A","group":"time"},
+      {"word":"skriver","pos":"v","role":"V","group":"verb"},
+      {"word":"Kari","pos":"n","role":"S","group":"subject"},
+      {"word":"et","pos":"det","role":"O","group":"object"},
+      {"word":"brev.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Han var ikke på skolen i går.",
+    "english":"He was not at school yesterday.",
+    "tip":"In a main clause, the sentence adverbial «ikke» normally comes after the finite verb. «På skolen» and «i går» are separate adverbial phrases.",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"var","pos":"v","role":"V","group":"verb"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"place"},
+      {"word":"skolen","pos":"n","role":"A","group":"place"},
+      {"word":"i","pos":"prep","role":"A","group":"time"},
+      {"word":"går.","pos":"n","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"I går var han ikke på skolen.",
+    "english":"Yesterday he was not at school.",
+    "tip":"The time expression «I går» comes first. The finite verb «var» is in second position, followed by the subject «han».",
+    "tokens":[
+      {"word":"I","pos":"prep","role":"A","group":"time"},
+      {"word":"går","pos":"n","role":"A","group":"time"},
+      {"word":"var","pos":"v","role":"V","group":"verb"},
+      {"word":"han","pos":"pron","role":"S","group":"subject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"place"},
+      {"word":"skolen.","pos":"n","role":"A","group":"place"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"I fjor var hun ofte på skolen.",
+    "english":"Last year she was often at school.",
+    "tip":"The time expression «I fjor» is first. The finite verb «var» is second. «Ofte» is a separate frequency adverbial.",
+    "tokens":[
+      {"word":"I","pos":"prep","role":"A","group":"time"},
+      {"word":"fjor","pos":"n","role":"A","group":"time"},
+      {"word":"var","pos":"v","role":"V","group":"verb"},
+      {"word":"hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"ofte","pos":"adv","role":"A","group":"frequency"},
+      {"word":"på","pos":"prep","role":"A","group":"place"},
+      {"word":"skolen.","pos":"n","role":"A","group":"place"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Nå kan dere ikke være her lenger.",
+    "english":"Now you cannot stay here any longer.",
+    "tip":"V2: «Nå» is first and «kan» is second. «Ikke» follows the finite modal verb. «Kan være» is the verbal construction.",
+    "tokens":[
+      {"word":"Nå","pos":"adv","role":"A","group":"time"},
+      {"word":"kan","pos":"v","role":"V","group":"verbal"},
+      {"word":"dere","pos":"pron","role":"S","group":"subject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"være","pos":"v","role":"V","group":"verbal"},
+      {"word":"her","pos":"adv","role":"A","group":"place"},
+      {"word":"lenger.","pos":"adv","role":"A","group":"duration"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Ofte drar hun på jobb etter skolen.",
+    "english":"Often she goes to work after school.",
+    "tip":"Inversion after a fronted adverbial: «Ofte drar hun» rather than «Ofte hun drar». «På jobb» and «etter skolen» are separate adverbial phrases.",
+    "tokens":[
+      {"word":"Ofte","pos":"adv","role":"A","group":"frequency"},
+      {"word":"drar","pos":"v","role":"V","group":"verb"},
+      {"word":"hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"på","pos":"prep","role":"A","group":"work"},
+      {"word":"jobb","pos":"n","role":"A","group":"work"},
+      {"word":"etter","pos":"prep","role":"A","group":"after"},
+      {"word":"skolen.","pos":"n","role":"A","group":"after"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"I dag må hun ikke dra på jobb.",
+    "english":"Today she must not go to work.",
+    "tip":"V2: «I dag» is first and «må» is second. «Ikke» follows the finite modal verb. «Dra» is an infinitive without å.",
+    "tokens":[
+      {"word":"I","pos":"prep","role":"A","group":"time"},
+      {"word":"dag","pos":"n","role":"A","group":"time"},
+      {"word":"må","pos":"v","role":"V","group":"verbal"},
+      {"word":"hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"dra","pos":"v","role":"V","group":"verbal"},
+      {"word":"på","pos":"prep","role":"A","group":"work"},
+      {"word":"jobb.","pos":"n","role":"A","group":"work"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Hjemme pleier hun alltid å gjøre lekser.",
+    "english":"At home she usually does homework.",
+    "tip":"Inversion after «Hjemme»: «pleier» comes second. «Pleier å gjøre» is the verbal construction; «lekser» is the object.",
+    "tokens":[
+      {"word":"Hjemme","pos":"adv","role":"A","group":"place"},
+      {"word":"pleier","pos":"v","role":"V","group":"verbal"},
+      {"word":"hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"alltid","pos":"adv","role":"A","group":"frequency"},
+      {"word":"å","pos":"inf","role":"V","group":"verbal"},
+      {"word":"gjøre","pos":"v","role":"V","group":"verbal"},
+      {"word":"lekser.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Hadde jeg visst at møtet var avlyst, ville jeg ha blitt hjemme.",
+    "english":"If I had known that the meeting was cancelled, I would have stayed at home.",
+    "tip":"This is an inverted conditional construction without «hvis». «Hadde jeg visst» expresses an unreal past condition, while «ville ha blitt» expresses the imagined result.",
+    "tokens":[
+      {"word":"Hadde","pos":"v","role":"V","group":"conditionVerb"},
+      {"word":"jeg","pos":"pron","role":"S","group":"conditionSubject"},
+      {"word":"visst","pos":"v","role":"V","group":"conditionVerb"},
+      {"word":"at","pos":"sub","role":"X","group":"thatMarker"},
+      {"word":"møtet","pos":"n","role":"S","group":"meetingSubject"},
+      {"word":"var","pos":"v","role":"V","group":"meetingVerb"},
+      {"word":"avlyst,","pos":"v","role":"V","group":"meetingVerb"},
+      {"word":"ville","pos":"v","role":"V","group":"resultVerb"},
+      {"word":"jeg","pos":"pron","role":"S","group":"resultSubject"},
+      {"word":"ha","pos":"v","role":"V","group":"resultVerb"},
+      {"word":"blitt","pos":"v","role":"V","group":"resultVerb"},
+      {"word":"hjemme.","pos":"adv","role":"A","group":"place"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Jo mer man øver, desto lettere blir det å uttrykke seg naturlig.",
+    "english":"The more one practises, the easier it becomes to express oneself naturally.",
+    "tip":"The paired comparative construction «jo ... desto ...» shows how two things change together. Notice the inversion «desto lettere blir det» and the infinitive phrase «å uttrykke seg».",
+    "tokens":[
+      {"word":"Jo","pos":"adv","role":"A","group":"comparisonOne"},
+      {"word":"mer","pos":"adv","role":"A","group":"comparisonOne"},
+      {"word":"man","pos":"pron","role":"S","group":"practiceSubject"},
+      {"word":"øver,","pos":"v","role":"V","group":"practiceVerb"},
+      {"word":"desto","pos":"adv","role":"A","group":"comparisonTwo"},
+      {"word":"lettere","pos":"adj","role":"P","group":"predicative"},
+      {"word":"blir","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"det","pos":"pron","role":"S","group":"formalSubject"},
+      {"word":"å","pos":"inf","role":"V","group":"infinitive"},
+      {"word":"uttrykke","pos":"v","role":"V","group":"infinitive"},
+      {"word":"seg","pos":"pron","role":"O","group":"reflexiveObject"},
+      {"word":"naturlig.","pos":"adv","role":"A","group":"manner"}
+    ]
+  },
+  {
+    "category":"1.1 Fortellende setninger",
+    "norwegian":"Jeg hadde egentlig tenkt å takke ja til tilbudet, men etter å ha lest vilkårene bestemte jeg meg for å vente.",
+    "english":"I had originally intended to accept the offer, but after reading the terms, I decided to wait.",
+    "tip":"This sentence combines the past perfect «hadde tenkt», infinitive constructions, the expression «takke ja til» and inversion after the fronted phrase «etter å ha lest vilkårene».",
+    "tokens":[
+      {"word":"Jeg","pos":"pron","role":"S","group":"firstSubject"},
+      {"word":"hadde","pos":"v","role":"V","group":"firstVerb"},
+      {"word":"egentlig","pos":"adv","role":"A","group":"manner"},
+      {"word":"tenkt","pos":"v","role":"V","group":"firstVerb"},
+      {"word":"å","pos":"inf","role":"V","group":"firstInfinitive"},
+      {"word":"takke","pos":"v","role":"V","group":"firstInfinitive"},
+      {"word":"ja","pos":"adv","role":"A","group":"acceptance"},
+      {"word":"til","pos":"prep","role":"A","group":"offer"},
+      {"word":"tilbudet,","pos":"n","role":"A","group":"offer"},
+      {"word":"men","pos":"konj","role":"X","group":"conjunction"},
+      {"word":"etter","pos":"prep","role":"A","group":"afterPhrase"},
+      {"word":"å","pos":"inf","role":"V","group":"readingPhrase"},
+      {"word":"ha","pos":"v","role":"V","group":"readingPhrase"},
+      {"word":"lest","pos":"v","role":"V","group":"readingPhrase"},
+      {"word":"vilkårene","pos":"n","role":"O","group":"termsObject"},
+      {"word":"bestemte","pos":"v","role":"V","group":"secondVerb"},
+      {"word":"jeg","pos":"pron","role":"S","group":"secondSubject"},
+      {"word":"meg","pos":"pron","role":"O","group":"reflexiveObject"},
+      {"word":"for","pos":"prep","role":"A","group":"purpose"},
+      {"word":"å","pos":"inf","role":"V","group":"waiting"},
+      {"word":"vente.","pos":"v","role":"V","group":"waiting"}
+    ]
+  },
+
+  {
+    "category":"1.2 Spørsmål",
+    "norwegian":"Hvor gammel er du?",
+    "english":"How old are you?",
+    "tip":"The question phrase «Hvor gammel» comes first, followed by the verb and then the subject.",
+    "tokens":[
+      {"word":"Hvor","pos":"adv","role":"P","group":"question"},
+      {"word":"gammel","pos":"adj","role":"P","group":"question"},
+      {"word":"er","pos":"v","role":"V","group":"verb"},
+      {"word":"du?","pos":"pron","role":"S","group":"subject"}
+    ]
+  },
+  {
+    "category":"1.2 Spørsmål",
+    "norwegian":"Hvorfor vil dere ikke snakke norsk nå?",
+    "english":"Why do you not want to speak Norwegian now?",
+    "tip":"Question word first, finite verb second. The sentence adverbial «ikke» comes after «vil». «Vil snakke» forms the verbal construction.",
+    "tokens":[
+      {"word":"Hvorfor","pos":"adv","role":"A","group":"question"},
+      {"word":"vil","pos":"v","role":"V","group":"verbal"},
+      {"word":"dere","pos":"pron","role":"S","group":"subject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"snakke","pos":"v","role":"V","group":"verbal"},
+      {"word":"norsk","pos":"n","role":"O","group":"language"},
+      {"word":"nå?","pos":"adv","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"1.2 Spørsmål",
+    "norwegian":"Liker du ikke å spise pizza?",
+    "english":"Do you not like to eat pizza?",
+    "tip":"Yes/no questions begin with the finite verb. «Å spise» is an infinitive construction and «pizza» is its object.",
+    "tokens":[
+      {"word":"Liker","pos":"v","role":"V","group":"verb"},
+      {"word":"du","pos":"pron","role":"S","group":"subject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"å","pos":"inf","role":"V","group":"infinitive"},
+      {"word":"spise","pos":"v","role":"V","group":"infinitive"},
+      {"word":"pizza?","pos":"n","role":"O","group":"object"}
+    ]
+  },
+
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Anders sier at han aldri spiser fisk.",
+    "english":"Anders says that he never eats fish.",
+    "tip":"«At» introduces a subordinate clause. Inside it, the subject «han» comes before the sentence adverbial «aldri» and the verb «spiser».",
+    "tokens":[
+      {"word":"Anders","pos":"n","role":"S","group":"subject"},
+      {"word":"sier","pos":"v","role":"V","group":"verb"},
+      {"word":"at","pos":"sub","role":"X","group":"marker"},
+      {"word":"han","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"aldri","pos":"adv","role":"A","group":"frequency"},
+      {"word":"spiser","pos":"v","role":"V","group":"subverb"},
+      {"word":"fisk.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun spør om det regner ute.",
+    "english":"She asks whether it is raining outside.",
+    "tip":"«Om» introduces an indirect yes/no question. The subordinate clause has subject before verb: «det regner».",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"spør","pos":"v","role":"V","group":"verb"},
+      {"word":"om","pos":"sub","role":"X","group":"marker"},
+      {"word":"det","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"regner","pos":"v","role":"V","group":"subverb"},
+      {"word":"ute.","pos":"adv","role":"A","group":"place"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun spør hvorfor de ikke kan snakke norsk nå.",
+    "english":"She asks why they cannot speak Norwegian now.",
+    "tip":"In the subordinate clause, «ikke» comes before the finite verb «kan»: «de ikke kan snakke».",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"spør","pos":"v","role":"V","group":"verb"},
+      {"word":"hvorfor","pos":"sub","role":"X","group":"marker"},
+      {"word":"de","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"kan","pos":"v","role":"V","group":"subverbal"},
+      {"word":"snakke","pos":"v","role":"V","group":"subverbal"},
+      {"word":"norsk","pos":"n","role":"O","group":"language"},
+      {"word":"nå.","pos":"adv","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun har en sønn som hun ikke har besøkt i år.",
+    "english":"She has a son whom she has not visited this year.",
+    "tip":"The relative clause begins with «som». Inside it, «ikke» comes before the finite verb «har». «En sønn» is the object of the main clause, and «som» is the object of the relative clause.",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"har","pos":"v","role":"V","group":"verb"},
+      {"word":"en","pos":"det","role":"O","group":"object"},
+      {"word":"sønn","pos":"n","role":"O","group":"object"},
+      {"word":"som","pos":"pron","role":"O","group":"relative"},
+      {"word":"hun","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"har","pos":"v","role":"V","group":"subverbal"},
+      {"word":"besøkt","pos":"v","role":"V","group":"subverbal"},
+      {"word":"i","pos":"prep","role":"A","group":"time"},
+      {"word":"år.","pos":"n","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun er sprek siden hun alltid trener mye.",
+    "english":"She is fit since she always exercises a lot.",
+    "tip":"«Siden» introduces a subordinate clause. Inside it, the subject comes before the frequency adverbial and verb.",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"er","pos":"v","role":"V","group":"verb"},
+      {"word":"sprek","pos":"adj","role":"P","group":"predicative"},
+      {"word":"siden","pos":"sub","role":"X","group":"marker"},
+      {"word":"hun","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"alltid","pos":"adv","role":"A","group":"frequency"},
+      {"word":"trener","pos":"v","role":"V","group":"subverb"},
+      {"word":"mye.","pos":"adv","role":"A","group":"amount"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun er slank fordi hun aldri spiser usunn mat.",
+    "english":"She is slim because she never eats unhealthy food.",
+    "tip":"«Fordi» introduces a subordinate clause. «Aldri» comes before the verb: «hun aldri spiser». «Usunn mat» is the object phrase.",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"er","pos":"v","role":"V","group":"verb"},
+      {"word":"slank","pos":"adj","role":"P","group":"predicative"},
+      {"word":"fordi","pos":"sub","role":"X","group":"marker"},
+      {"word":"hun","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"aldri","pos":"adv","role":"A","group":"frequency"},
+      {"word":"spiser","pos":"v","role":"V","group":"subverb"},
+      {"word":"usunn","pos":"adj","role":"O","group":"object"},
+      {"word":"mat.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"De sier at de sjelden trener i helgene.",
+    "english":"They say that they rarely exercise on weekends.",
+    "tip":"After «at», the subordinate clause uses subject + sentence adverbial + verb: «de sjelden trener».",
+    "tokens":[
+      {"word":"De","pos":"pron","role":"S","group":"subject"},
+      {"word":"sier","pos":"v","role":"V","group":"verb"},
+      {"word":"at","pos":"sub","role":"X","group":"marker"},
+      {"word":"de","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"sjelden","pos":"adv","role":"A","group":"frequency"},
+      {"word":"trener","pos":"v","role":"V","group":"subverb"},
+      {"word":"i","pos":"prep","role":"A","group":"weekend"},
+      {"word":"helgene.","pos":"n","role":"A","group":"weekend"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Han spør om hun liker å spise norsk mat.",
+    "english":"He asks whether she likes to eat Norwegian food.",
+    "tip":"«Om» introduces an indirect question. The subordinate clause starts with its subject: «hun liker». «Å spise» is an infinitive construction.",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"spør","pos":"v","role":"V","group":"verb"},
+      {"word":"om","pos":"sub","role":"X","group":"marker"},
+      {"word":"hun","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"liker","pos":"v","role":"V","group":"subverb"},
+      {"word":"å","pos":"inf","role":"V","group":"infinitive"},
+      {"word":"spise","pos":"v","role":"V","group":"infinitive"},
+      {"word":"norsk","pos":"adj","role":"O","group":"object"},
+      {"word":"mat.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Lærerne sier at alle må gjøre leksene sine.",
+    "english":"The teachers say that everyone must do their homework.",
+    "tip":"«At» introduces a subordinate clause. «Må gjøre» is the verbal construction. «Leksene sine» is the object phrase.",
+    "tokens":[
+      {"word":"Lærerne","pos":"n","role":"S","group":"subject"},
+      {"word":"sier","pos":"v","role":"V","group":"verb"},
+      {"word":"at","pos":"sub","role":"X","group":"marker"},
+      {"word":"alle","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"må","pos":"v","role":"V","group":"subverbal"},
+      {"word":"gjøre","pos":"v","role":"V","group":"subverbal"},
+      {"word":"leksene","pos":"n","role":"O","group":"object"},
+      {"word":"sine.","pos":"det","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Han kommer ikke på skolen fordi han er syk.",
+    "english":"He does not come to school because he is sick.",
+    "tip":"The main clause has «ikke» after the verb. The «fordi» clause uses subject before verb: «han er syk».",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"kommer","pos":"v","role":"V","group":"verb"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"school"},
+      {"word":"skolen","pos":"n","role":"A","group":"school"},
+      {"word":"fordi","pos":"sub","role":"X","group":"marker"},
+      {"word":"han","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"er","pos":"v","role":"V","group":"subverb"},
+      {"word":"syk.","pos":"adj","role":"P","group":"predicative"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Fordi han er syk, kommer han ikke på skolen.",
+    "english":"Because he is sick, he does not come to school.",
+    "tip":"When the subordinate clause comes first, the main clause has inversion: «kommer han», not «han kommer».",
+    "tokens":[
+      {"word":"Fordi","pos":"sub","role":"X","group":"marker"},
+      {"word":"han","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"er","pos":"v","role":"V","group":"subverb"},
+      {"word":"syk,","pos":"adj","role":"P","group":"predicative"},
+      {"word":"kommer","pos":"v","role":"V","group":"mainverb"},
+      {"word":"han","pos":"pron","role":"S","group":"mainsubject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"school"},
+      {"word":"skolen.","pos":"n","role":"A","group":"school"}
+    ]
+  },
+
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Selv om jeg hadde planlagt å ta toget, valgte jeg å kjøre fordi det var meldt dårlig vær.",
+    "english":"Although I had planned to take the train, I chose to drive because bad weather was forecast.",
+    "tip":"This sentence combines two subordinate clauses with «selv om» and «fordi», the past perfect «hadde planlagt», infinitive constructions with «å» and the passive expression «var meldt».",
+    "tokens":[
+      {"word":"Selv","pos":"adv","role":"X","group":"concession"},
+      {"word":"om","pos":"sub","role":"X","group":"concession"},
+      {"word":"jeg","pos":"pron","role":"S","group":"firstSubject"},
+      {"word":"hadde","pos":"v","role":"V","group":"planningVerb"},
+      {"word":"planlagt","pos":"v","role":"V","group":"planningVerb"},
+      {"word":"å","pos":"inf","role":"V","group":"taking"},
+      {"word":"ta","pos":"v","role":"V","group":"taking"},
+      {"word":"toget,","pos":"n","role":"O","group":"trainObject"},
+      {"word":"valgte","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"jeg","pos":"pron","role":"S","group":"mainSubject"},
+      {"word":"å","pos":"inf","role":"V","group":"driving"},
+      {"word":"kjøre","pos":"v","role":"V","group":"driving"},
+      {"word":"fordi","pos":"sub","role":"X","group":"reasonMarker"},
+      {"word":"det","pos":"pron","role":"S","group":"weatherSubject"},
+      {"word":"var","pos":"v","role":"V","group":"weatherVerb"},
+      {"word":"meldt","pos":"v","role":"V","group":"weatherVerb"},
+      {"word":"dårlig","pos":"adj","role":"S","group":"weatherNoun"},
+      {"word":"vær.","pos":"n","role":"S","group":"weatherNoun"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Det er viktig at alle som deltar på kurset, leverer oppgaven innen fristen.",
+    "english":"It is important that everyone attending the course submits the assignment by the deadline.",
+    "tip":"The sentence contains an «at»-clause, a relative clause introduced by «som», and two subordinate clause structures. Notice that «som» is the subject of «deltar».",
+    "tokens":[
+      {"word":"Det","pos":"pron","role":"S","group":"formalSubject"},
+      {"word":"er","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"viktig","pos":"adj","role":"P","group":"predicative"},
+      {"word":"at","pos":"sub","role":"X","group":"atMarker"},
+      {"word":"alle","pos":"pron","role":"S","group":"everyoneSubject"},
+      {"word":"som","pos":"pron","role":"S","group":"relativeSubject"},
+      {"word":"deltar","pos":"v","role":"V","group":"relativeVerb"},
+      {"word":"på","pos":"prep","role":"A","group":"course"},
+      {"word":"kurset,","pos":"n","role":"A","group":"course"},
+      {"word":"leverer","pos":"v","role":"V","group":"submissionVerb"},
+      {"word":"oppgaven","pos":"n","role":"O","group":"assignment"},
+      {"word":"innen","pos":"prep","role":"A","group":"deadline"},
+      {"word":"fristen.","pos":"n","role":"A","group":"deadline"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Hun har bodd i Norge i flere år, men har likevel ikke blitt vant til de lange vintrene.",
+    "english":"She has lived in Norway for several years, but has nevertheless not got used to the long winters.",
+    "tip":"Practise the present perfect «har bodd» and «har blitt», the conjunction «men», sentence adverbs «likevel» and «ikke», and the expression «å bli vant til».",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"har","pos":"v","role":"V","group":"firstVerb"},
+      {"word":"bodd","pos":"v","role":"V","group":"firstVerb"},
+      {"word":"i","pos":"prep","role":"A","group":"place"},
+      {"word":"Norge","pos":"n","role":"A","group":"place"},
+      {"word":"i","pos":"prep","role":"A","group":"duration"},
+      {"word":"flere","pos":"det","role":"A","group":"duration"},
+      {"word":"år,","pos":"n","role":"A","group":"duration"},
+      {"word":"men","pos":"konj","role":"X","group":"contrast"},
+      {"word":"har","pos":"v","role":"V","group":"secondVerb"},
+      {"word":"likevel","pos":"adv","role":"A","group":"contrastAdverb"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"blitt","pos":"v","role":"V","group":"secondVerb"},
+      {"word":"vant","pos":"adj","role":"P","group":"predicative"},
+      {"word":"til","pos":"prep","role":"A","group":"winterPhrase"},
+      {"word":"de","pos":"det","role":"A","group":"winterPhrase"},
+      {"word":"lange","pos":"adj","role":"A","group":"winterPhrase"},
+      {"word":"vintrene.","pos":"n","role":"A","group":"winterPhrase"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"Det viser seg at mange av problemene kunne vært unngått dersom informasjonen hadde blitt delt tidligere.",
+    "english":"It turns out that many of the problems could have been avoided if the information had been shared earlier.",
+    "tip":"This example combines the expression «det viser seg», a modal perfect passive construction «kunne vært unngått», and a conditional subordinate clause with the past perfect passive «hadde blitt delt».",
+    "tokens":[
+      {"word":"Det","pos":"pron","role":"S","group":"formalSubject"},
+      {"word":"viser","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"seg","pos":"pron","role":"V","group":"mainVerb"},
+      {"word":"at","pos":"sub","role":"X","group":"atMarker"},
+      {"word":"mange","pos":"det","role":"S","group":"problemSubject"},
+      {"word":"av","pos":"prep","role":"S","group":"problemSubject"},
+      {"word":"problemene","pos":"n","role":"S","group":"problemSubject"},
+      {"word":"kunne","pos":"v","role":"V","group":"problemVerb"},
+      {"word":"vært","pos":"v","role":"V","group":"problemVerb"},
+      {"word":"unngått","pos":"v","role":"V","group":"problemVerb"},
+      {"word":"dersom","pos":"sub","role":"X","group":"conditionMarker"},
+      {"word":"informasjonen","pos":"n","role":"S","group":"informationSubject"},
+      {"word":"hadde","pos":"v","role":"V","group":"passiveVerb"},
+      {"word":"blitt","pos":"v","role":"V","group":"passiveVerb"},
+      {"word":"delt","pos":"v","role":"V","group":"passiveVerb"},
+      {"word":"tidligere.","pos":"adv","role":"A","group":"time"}
+    ]
+  },
+  {
+    "category":"2.1 Leddsetninger",
+    "norwegian":"I stedet for å kritisere beslutningen bør vi undersøke hvilke konsekvenser den kan få på lengre sikt.",
+    "english":"Instead of criticising the decision, we should examine what consequences it may have in the long term.",
+    "tip":"The fronted phrase «I stedet for å kritisere beslutningen» is followed by inversion: «bør vi». The sentence also contains an indirect question: «hvilke konsekvenser den kan få».",
+    "tokens":[
+      {"word":"I","pos":"prep","role":"A","group":"alternative"},
+      {"word":"stedet","pos":"n","role":"A","group":"alternative"},
+      {"word":"for","pos":"prep","role":"A","group":"alternative"},
+      {"word":"å","pos":"inf","role":"V","group":"criticising"},
+      {"word":"kritisere","pos":"v","role":"V","group":"criticising"},
+      {"word":"beslutningen","pos":"n","role":"O","group":"decision"},
+      {"word":"bør","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"vi","pos":"pron","role":"S","group":"mainSubject"},
+      {"word":"undersøke","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"hvilke","pos":"det","role":"O","group":"consequences"},
+      {"word":"konsekvenser","pos":"n","role":"O","group":"consequences"},
+      {"word":"den","pos":"pron","role":"S","group":"embeddedSubject"},
+      {"word":"kan","pos":"v","role":"V","group":"embeddedVerb"},
+      {"word":"få","pos":"v","role":"V","group":"embeddedVerb"},
+      {"word":"på","pos":"prep","role":"A","group":"longTerm"},
+      {"word":"lengre","pos":"adj","role":"A","group":"longTerm"},
+      {"word":"sikt.","pos":"n","role":"A","group":"longTerm"}
+    ]
+  },
+
+  {
+    "category":"2.2 Setninger med som",
+    "norwegian":"Han har en katt som liker fisk.",
+    "english":"He has a cat that likes fish.",
+    "tip":"Here «som» is the subject of the relative clause: the cat likes fish. The relative clause describes «en katt».",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"har","pos":"v","role":"V","group":"verb"},
+      {"word":"en","pos":"det","role":"O","group":"object"},
+      {"word":"katt","pos":"n","role":"O","group":"object"},
+      {"word":"som","pos":"pron","role":"S","group":"relativeSubject"},
+      {"word":"liker","pos":"v","role":"V","group":"relativeVerb"},
+      {"word":"fisk.","pos":"n","role":"O","group":"relativeObject"}
+    ]
+  },
+  {
+    "category":"2.2 Setninger med som",
+    "norwegian":"Han har en katt som jeg liker.",
+    "english":"He has a cat that I like.",
+    "tip":"Here «som» is the object of the relative clause. «Jeg» is the subject: I like the cat.",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"har","pos":"v","role":"V","group":"verb"},
+      {"word":"en","pos":"det","role":"O","group":"object"},
+      {"word":"katt","pos":"n","role":"O","group":"object"},
+      {"word":"som","pos":"pron","role":"O","group":"relativeObject"},
+      {"word":"jeg","pos":"pron","role":"S","group":"relativeSubject"},
+      {"word":"liker.","pos":"v","role":"V","group":"relativeVerb"}
+    ]
+  },
+  {
+    "category":"2.2 Setninger med som",
+    "norwegian":"Rapporten, som ble skrevet av en ekstern konsulent, inneholder flere forslag som bør vurderes nærmere.",
+    "english":"The report, which was written by an external consultant, contains several proposals that should be considered more closely.",
+    "tip":"This sentence contains two relative clauses. The first uses the passive «ble skrevet», while the second uses the modal passive construction «bør vurderes». In both clauses, «som» is the subject.",
+    "tokens":[
+      {"word":"Rapporten,","pos":"n","role":"S","group":"reportSubject"},
+      {"word":"som","pos":"pron","role":"S","group":"firstRelativeSubject"},
+      {"word":"ble","pos":"v","role":"V","group":"firstRelativeVerb"},
+      {"word":"skrevet","pos":"v","role":"V","group":"firstRelativeVerb"},
+      {"word":"av","pos":"prep","role":"A","group":"agent"},
+      {"word":"en","pos":"det","role":"A","group":"agent"},
+      {"word":"ekstern","pos":"adj","role":"A","group":"agent"},
+      {"word":"konsulent,","pos":"n","role":"A","group":"agent"},
+      {"word":"inneholder","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"flere","pos":"det","role":"O","group":"proposals"},
+      {"word":"forslag","pos":"n","role":"O","group":"proposals"},
+      {"word":"som","pos":"pron","role":"S","group":"secondRelativeSubject"},
+      {"word":"bør","pos":"v","role":"V","group":"secondRelativeVerb"},
+      {"word":"vurderes","pos":"v","role":"V","group":"secondRelativeVerb"},
+      {"word":"nærmere.","pos":"adv","role":"A","group":"degree"}
+    ]
+  },
+  {
+    "category":"2.2 Setninger med som",
+    "norwegian":"Uansett hvor godt man forbereder seg, kan det oppstå situasjoner man ikke har tatt høyde for.",
+    "english":"No matter how well one prepares, situations can arise that one has not taken into account.",
+    "tip":"The sentence combines the expression «uansett hvor», inversion after a fronted subordinate phrase, the verb «oppstå» and a relative clause in which «som» is omitted. «Man ikke har tatt høyde for» describes «situasjoner».",
+    "tokens":[
+      {"word":"Uansett","pos":"adv","role":"A","group":"concession"},
+      {"word":"hvor","pos":"adv","role":"A","group":"degree"},
+      {"word":"godt","pos":"adv","role":"A","group":"degree"},
+      {"word":"man","pos":"pron","role":"S","group":"preparationSubject"},
+      {"word":"forbereder","pos":"v","role":"V","group":"preparationVerb"},
+      {"word":"seg,","pos":"pron","role":"O","group":"reflexiveObject"},
+      {"word":"kan","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"det","pos":"pron","role":"S","group":"formalSubject"},
+      {"word":"oppstå","pos":"v","role":"V","group":"mainVerb"},
+      {"word":"situasjoner","pos":"n","role":"O","group":"situations"},
+      {"word":"man","pos":"pron","role":"S","group":"relativeSubject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"har","pos":"v","role":"V","group":"relativeVerb"},
+      {"word":"tatt","pos":"v","role":"V","group":"relativeVerb"},
+      {"word":"høyde","pos":"n","role":"O","group":"consideration"},
+      {"word":"for.","pos":"prep","role":"A","group":"consideration"}
+    ]
+  },
+
+  {
+    "category":"2.3 Indirekte tale",
+    "norwegian":"Han spør om jeg snakker norsk.",
+    "english":"He asks whether I speak Norwegian.",
+    "tip":"«Om» introduces an indirect yes/no question. The subordinate clause uses subject before verb.",
+    "tokens":[
+      {"word":"Han","pos":"pron","role":"S","group":"subject"},
+      {"word":"spør","pos":"v","role":"V","group":"verb"},
+      {"word":"om","pos":"sub","role":"X","group":"marker"},
+      {"word":"jeg","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"snakker","pos":"v","role":"V","group":"subverb"},
+      {"word":"norsk.","pos":"n","role":"O","group":"object"}
+    ]
+  },
+  {
+    "category":"2.3 Indirekte tale",
+    "norwegian":"Hun sier at hun heter Maria.",
+    "english":"She says that her name is Maria.",
+    "tip":"«At» introduces an indirect statement. «Hun» is the subject and «heter Maria» is the verbal plus predicative.",
+    "tokens":[
+      {"word":"Hun","pos":"pron","role":"S","group":"subject"},
+      {"word":"sier","pos":"v","role":"V","group":"verb"},
+      {"word":"at","pos":"sub","role":"X","group":"marker"},
+      {"word":"hun","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"heter","pos":"v","role":"V","group":"subverb"},
+      {"word":"Maria.","pos":"n","role":"P","group":"predicative"}
+    ]
+  },
+
+  {
+    "category":"3. Helsetninger med derfor og leddsetninger med fordi",
+    "norwegian":"Jeg er syk. Derfor kommer jeg ikke på skolen.",
+    "english":"I am sick. Therefore, I do not come to school.",
+    "tip":"«Derfor» is an adverb in a main clause. When it comes first, inversion follows: «Derfor kommer jeg ...».",
+    "tokens":[
+      {"word":"Jeg","pos":"pron","role":"S","group":"subject1"},
+      {"word":"er","pos":"v","role":"V","group":"verb1"},
+      {"word":"syk.","pos":"adj","role":"P","group":"predicative"},
+      {"word":"Derfor","pos":"adv","role":"A","group":"reason"},
+      {"word":"kommer","pos":"v","role":"V","group":"verb2"},
+      {"word":"jeg","pos":"pron","role":"S","group":"subject2"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"school"},
+      {"word":"skolen.","pos":"n","role":"A","group":"school"}
+    ]
+  },
+  {
+    "category":"3. Helsetninger med derfor og leddsetninger med fordi",
+    "norwegian":"Jeg kommer ikke på skolen fordi jeg er syk.",
+    "english":"I do not come to school because I am sick.",
+    "tip":"«Fordi» introduces a subordinate clause. The order is subject + verb: «fordi jeg er syk».",
+    "tokens":[
+      {"word":"Jeg","pos":"pron","role":"S","group":"subject"},
+      {"word":"kommer","pos":"v","role":"V","group":"verb"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"school"},
+      {"word":"skolen","pos":"n","role":"A","group":"school"},
+      {"word":"fordi","pos":"sub","role":"X","group":"marker"},
+      {"word":"jeg","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"er","pos":"v","role":"V","group":"subverb"},
+      {"word":"syk.","pos":"adj","role":"P","group":"predicative"}
+    ]
+  },
+  {
+    "category":"3. Helsetninger med derfor og leddsetninger med fordi",
+    "norwegian":"Fordi jeg er syk, kommer jeg ikke på skolen.",
+    "english":"Because I am sick, I do not come to school.",
+    "tip":"A subordinate clause can come first. The main clause then uses inversion: «kommer jeg».",
+    "tokens":[
+      {"word":"Fordi","pos":"sub","role":"X","group":"marker"},
+      {"word":"jeg","pos":"pron","role":"S","group":"subsubject"},
+      {"word":"er","pos":"v","role":"V","group":"subverb"},
+      {"word":"syk,","pos":"adj","role":"P","group":"predicative"},
+      {"word":"kommer","pos":"v","role":"V","group":"mainverb"},
+      {"word":"jeg","pos":"pron","role":"S","group":"mainsubject"},
+      {"word":"ikke","pos":"adv","role":"A","group":"negation"},
+      {"word":"på","pos":"prep","role":"A","group":"school"},
+      {"word":"skolen.","pos":"n","role":"A","group":"school"}
+    ]
+  }
+]
+</script>
+
+<script>
+/* =====================================================
+   WORD CLASS REFERENCE
+===================================================== */
+
+const POS = {
+  n: {
+    name:"Substantiv",
+    english:"Noun",
+    description:"Names a person, thing, place or idea. Norwegian nouns have grammatical gender.",
+    examples:"en katt, et hus, ei jente"
+  },
+  v: {
+    name:"Verb",
+    english:"Verb",
+    description:"Describes an action, event or state. Verbs change according to tense.",
+    examples:"å spise, spiser, spiste"
+  },
+  adj: {
+    name:"Adjektiv",
+    english:"Adjective",
+    description:"Describes a noun. Adjectives often agree in gender, number and definiteness.",
+    examples:"en stor bil, et stort hus"
+  },
+  adv: {
+    name:"Adverb",
+    english:"Adverb",
+    description:"Adds information about time, place, manner, frequency, degree or negation.",
+    examples:"ofte, gjerne, her, ikke"
+  },
+  pron: {
+    name:"Pronomen",
+    english:"Pronoun",
+    description:"Replaces or refers to a noun or noun phrase. Relative pronoun «som» can introduce a relative clause.",
+    examples:"jeg, du, han, hun, de, som"
+  },
+  det: {
+    name:"Determinativ",
+    english:"Determiner",
+    description:"Specifies a noun. Includes articles, possessives and demonstratives.",
+    examples:"en, ei, et, min, denne"
+  },
+  prep: {
+    name:"Preposisjon",
+    english:"Preposition",
+    description:"Expresses relationships such as place, time, direction or manner.",
+    examples:"i, på, til, fra, med"
+  },
+  konj: {
+    name:"Konjunksjon",
+    english:"Conjunction",
+    description:"Connects words, phrases or clauses of equal grammatical status.",
+    examples:"og, men, eller"
+  },
+  sub: {
+    name:"Subjunksjon",
+    english:"Subordinating conjunction",
+    description:"Introduces a subordinate clause.",
+    examples:"at, fordi, hvis, når, om"
+  },
+  inf: {
+    name:"Infinitivsmerke",
+    english:"Infinitive marker",
+    description:"The word «å» used before an infinitive.",
+    examples:"å spise, å lese, å bo"
+  },
+  int: {
+    name:"Interjeksjon",
+    english:"Interjection",
+    description:"An exclamation, greeting or emotional expression.",
+    examples:"hei, au, uff"
+  },
+  num: {
+    name:"Tallord",
+    english:"Numeral",
+    description:"Expresses a number or order.",
+    examples:"en, to, tre, første"
+  }
+};
+
+const ROLE = {
+  S: {
+    name:"Subjekt",
+    english:"Subject",
+    description:"The person or thing the sentence is about, often the performer of the action."
+  },
+  V: {
+    name:"Verbal",
+    english:"Verbal",
+    description:"The verb or verb construction in the sentence."
+  },
+  O: {
+    name:"Objekt",
+    english:"Object",
+    description:"The person or thing affected by the action. It can be a complete phrase."
+  },
+  A: {
+    name:"Adverbial",
+    english:"Adverbial",
+    description:"Provides information such as time, place, manner, frequency or reason."
+  },
+  P: {
+    name:"Predikativ",
+    english:"Predicative",
+    description:"Describes or identifies the subject or object, often after verbs such as være or hete."
+  },
+  X: {
+    name:"Leddord",
+    english:"Clause marker",
+    description:"Introduces or links a subordinate or relative clause. It is not normally analysed as a subject, object or verbal."
+  }
+};
+
+/* =====================================================
+   LOAD THE JSON DATA
+===================================================== */
+
+const DATA = JSON.parse(
+  document.getElementById("sentenceData").textContent
+);
+
+let currentIndex = 0;
+let currentView = "pos";
+let selectedToken = null;
+let highlightedPos = null;
+
+/* =====================================================
+   DOM HELPERS
+===================================================== */
+
+const $ = selector => document.querySelector(selector);
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function naobURL(word) {
+  const cleanWord = word
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+
+  return "https://naob.no/ordbok/" + encodeURIComponent(cleanWord);
+}
+
+function currentSentence() {
+  return DATA[currentIndex];
+}
+
+/* =====================================================
+   SELECTOR
+===================================================== */
+
+function buildSentenceSelector() {
+  const select = $("#sentenceSelect");
+  let html = "";
+  let previousCategory = "";
+
+  DATA.forEach((sentence,index) => {
+    if(sentence.category !== previousCategory) {
+      if(previousCategory) html += "</optgroup>";
+      html += `<optgroup label="${escapeHTML(sentence.category)}">`;
+      previousCategory = sentence.category;
+    }
+
+    html += `
+      <option value="${index}">
+        ${index + 1}. ${escapeHTML(sentence.norwegian)}
+      </option>
+    `;
+  });
+
+  if(previousCategory) html += "</optgroup>";
+
+  select.innerHTML = html;
+}
+
+/* =====================================================
+   PHRASE GROUPING
+===================================================== */
+
+function getGroups(sentence) {
+  const groups = [];
+
+  sentence.tokens.forEach((token, index) => {
+    const previousGroup = groups[groups.length - 1];
+
+    // Only group consecutive words.
+    // This preserves the original sentence order.
+    if (
+      previousGroup &&
+      previousGroup.id === token.group &&
+      previousGroup.role === token.role
+    ) {
+      previousGroup.tokens.push({
+        ...token,
+        index
+      });
+    } else {
+      groups.push({
+        id: token.group,
+        role: token.role,
+        tokens: [{
+          ...token,
+          index
+        }],
+        start: index
+      });
+    }
+  });
+
+  return groups;
+}
+/* =====================================================
+   SENTENCE DISPLAY
+===================================================== */
+
+function renderToken(token) {
+  const pos = POS[token.pos] || {
+    name:token.pos,
+    english:token.pos,
+    description:"",
+    examples:""
+  };
+
+  const isSelected = selectedToken === token.index;
+  const isDimmed = highlightedPos &&
+                   token.pos !== highlightedPos;
+
+  return `
+    <div
+      class="token pos-${escapeHTML(token.pos)}
+        ${isSelected ? "selected" : ""}
+        ${isDimmed ? "dim" : ""}"
+      data-token="${token.index}"
+    >
+      <a
+        class="word-link"
+        href="${naobURL(token.word)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Look up ${escapeHTML(token.word)} in NAOB"
+        aria-label="Look up ${escapeHTML(token.word)} in NAOB"
+      >${escapeHTML(token.word)}</a>
+
+      <span class="chip">${escapeHTML(pos.name)}</span>
+      <span class="english">${escapeHTML(pos.english)}</span>
+    </div>
+  `;
+}
+
+function renderPhrase(group) {
+  const role = ROLE[group.role] || ROLE.X;
+  const tokens = group.tokens.map(renderToken).join("");
+
+  return `
+    <div class="phrase role-${escapeHTML(group.role)}">
+      <div class="phrase-words">
+        ${tokens}
+      </div>
+      <div class="role-label">
+        ${escapeHTML(role.name)}
+      </div>
+    </div>
+  `;
+}
+
+function renderSentence() {
+  const sentence = currentSentence();
+  const stage = $("#stage");
+  const groups = getGroups(sentence);
+
+  stage.className =
+    "card stage " +
+    (currentView === "pos" ? "view-pos" : "view-roles");
+
+  if(currentView === "pos") {
+    stage.innerHTML = `
+      <div class="sentence-line">
+        ${sentence.tokens.map((token,index) =>
+          renderToken({...token,index})
+        ).join("")}
+      </div>
+      <div class="translation">
+        ${escapeHTML(sentence.english)}
+      </div>
+    `;
+  } else {
+    stage.innerHTML = `
+      <div class="sentence-line">
+        ${groups.map(renderPhrase).join("")}
+      </div>
+      <div class="translation">
+        ${escapeHTML(sentence.english)}
+      </div>
+    `;
+  }
+
+  $("#sentenceSelect").value = currentIndex;
+  $("#wordView").classList.toggle("active",currentView === "pos");
+  $("#roleView").classList.toggle("active",currentView === "roles");
+
+  renderInformation();
+  renderReference();
+}
+
+/* =====================================================
+   WORD AND PHRASE INFORMATION
+===================================================== */
+
+function renderInformation() {
+  const sentence = currentSentence();
+  const info = $("#wordInfo");
+
+  if(selectedToken === null) {
+    info.innerHTML = `
+      <h3>${currentView === "pos" ? "Ordklasser" : "Setningsledd"}</h3>
+      <p>
+        ${
+          currentView === "pos"
+          ? "All word classes are displayed above. Select a word to see its explanation."
+          : "All sentence elements are displayed above. Select a word to see the role of its complete phrase."
+        }
+      </p>
+    `;
+
+    $("#grammarInfo").innerHTML = `
+      <h3>Grammatikk</h3>
+      <p>${escapeHTML(sentence.tip)}</p>
+    `;
+    return;
+  }
+
+  const token = sentence.tokens[selectedToken];
+
+  if(!token) return;
+
+  if(currentView === "pos") {
+    const pos = POS[token.pos] || {
+      name:token.pos,
+      english:token.pos,
+      description:"",
+      examples:""
+    };
+
+    info.innerHTML = `
+      <h3>Ordklasse</h3>
+      <div class="pos-${escapeHTML(token.pos)}">
+        <span class="info-word">${escapeHTML(token.word)}</span>
+        <span class="info-tag">${escapeHTML(pos.name)}</span>
+      </div>
+      <p class="info-muted">${escapeHTML(pos.english)}</p>
+      <p>${escapeHTML(pos.description)}</p>
+      <p class="info-muted"><b>Examples:</b> ${escapeHTML(pos.examples)}</p>
+    `;
+  } else {
+    const group = getGroups(sentence).find(item =>
+      item.tokens.some(t => t.index === selectedToken)
+    );
+
+    if(!group) return;
+
+    const role = ROLE[group.role] || ROLE.X;
+    const phrase = group.tokens.map(t => t.word).join(" ");
+
+    info.innerHTML = `
+      <h3>Setningsledd</h3>
+      <div class="role-${escapeHTML(group.role)}">
+        <span class="info-word">${escapeHTML(phrase)}</span>
+        <span class="info-tag" style="background:var(--role-color)">
+          ${escapeHTML(role.name)}
+        </span>
+      </div>
+      <p class="info-muted">${escapeHTML(role.english)}</p>
+      <p>${escapeHTML(role.description)}</p>
+      <p class="info-muted">
+        <b>Phrase contains:</b>
+        ${group.tokens.map(t =>
+          escapeHTML(POS[t.pos]?.name || t.pos)
+        ).join(" + ")}
+      </p>
+    `;
+  }
+
+  $("#grammarInfo").innerHTML = `
+    <h3>Grammatikk</h3>
+    <p>${escapeHTML(sentence.tip)}</p>
+  `;
+}
+
+/* =====================================================
+   WORD CLASS REFERENCE
+===================================================== */
+
+function renderReference() {
+  const grid = $("#referenceGrid");
+
+  grid.innerHTML = Object.entries(POS).map(([key,pos]) => `
+    <button
+      class="reference-card pos-${key}
+        ${highlightedPos === key ? "active" : ""}"
+      data-highlight="${key}"
+    >
+      <strong>${escapeHTML(pos.name)}</strong>
+      <small>${escapeHTML(pos.english)}</small>
+      <p>${escapeHTML(pos.description)}</p>
+      <code>${escapeHTML(pos.examples)}</code>
+    </button>
+  `).join("");
+}
+
+/* =====================================================
+   INTERACTIONS
+===================================================== */
+
+$("#sentenceSelect").addEventListener("change",event => {
+  currentIndex = Number(event.target.value);
+  selectedToken = null;
+  highlightedPos = null;
+  renderSentence();
+});
+
+$("#wordView").addEventListener("click",() => {
+  currentView = "pos";
+  selectedToken = null;
+  renderSentence();
+});
+
+$("#roleView").addEventListener("click",() => {
+  currentView = "roles";
+  selectedToken = null;
+  renderSentence();
+});
+
+$("#stage").addEventListener("click",event => {
+  // Let NAOB links open normally without triggering token selection.
+  if(event.target.closest("a.word-link")) return;
+
+  const tokenElement = event.target.closest("[data-token]");
+  if(!tokenElement) return;
+
+  selectedToken = Number(tokenElement.dataset.token);
+  renderSentence();
+});
+
+$("#referenceGrid").addEventListener("click",event => {
+  const button = event.target.closest("[data-highlight]");
+  if(!button) return;
+
+  const selected = button.dataset.highlight;
+
+  highlightedPos =
+    highlightedPos === selected ? null : selected;
+
+  selectedToken = null;
+  renderSentence();
+});
+
+/* =====================================================
+   NORWEGIAN AUDIO
+===================================================== */
+
+function speakSentence() {
+  if(!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(
+    currentSentence().norwegian
+  );
+
+  utterance.lang = "nb-NO";
+  utterance.rate = 0.85;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+$("#audioButton").addEventListener("click",speakSentence);
+
+if(!("speechSynthesis" in window)) {
+  $("#audioButton").hidden = true;
+}
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+$("#themeButton").addEventListener("click",() => {
+  const root = document.documentElement;
+
+  const currentTheme = root.dataset.theme ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+
+  root.dataset.theme = currentTheme === "dark" ? "light" : "dark";
+});
+
+/* =====================================================
+   INITIALISE
+===================================================== */
+
+buildSentenceSelector();
+renderSentence();
+</script>
+
+</body>
+</html>
