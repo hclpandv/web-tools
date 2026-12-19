@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-wd0QVpD3kI0eACck7kC8GkLwrfsTcBZwfbIn5T1zmak='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'">
+<title>PocketVault</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--panel:#fff;--text:#202124;--muted:#777;--line:#e5e5e8;--accent:#2878e8;--soft:#eef4ff}
+@media(prefers-color-scheme:dark){:root{--bg:#171719;--panel:#242427;--text:#f5f5f7;--muted:#a1a1a8;--line:#39393e;--soft:#202d43}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+button,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--accent);color:white;cursor:pointer}button.secondary{background:var(--soft);color:var(--accent)}button.ghost{background:transparent;color:var(--muted)}button.danger{background:#c83d3d}button:disabled{opacity:.6;cursor:wait}
+.shell{max-width:1080px;margin:36px auto;padding:0 20px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--accent);font-size:20px}.top h1{font-size:22px;margin:0}.top .right{margin-left:auto}.layout{display:grid;grid-template-columns:270px 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.side{padding:15px}.search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);margin-bottom:18px}.side h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 8px}.nav{padding:10px;border-radius:8px;cursor:pointer}.nav.active{background:var(--soft);color:var(--accent)}.mainhead{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center}.mainhead h2{font-size:19px;margin:0}.mainhead button{margin-left:auto}.entries{padding:8px}.entry{display:flex;align-items:center;gap:13px;padding:13px;border-radius:10px;cursor:pointer}.entry:hover,.entry.selected{background:var(--bg)}.entry .glyph{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--accent);font-weight:600}.entry .meta{min-width:0}.entry strong{display:block}.entry small{color:var(--muted)}.detail{padding:24px}.detail h2{margin:0 0 22px}.field{margin:17px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.value{display:flex;gap:8px;align-items:center}.value input,.field textarea,.form input,.form textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.value input{min-width:0}.value button{white-space:nowrap}.actions{display:flex;gap:8px;margin-top:24px}.empty{padding:65px 20px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:20px}.dialog{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.dialog h2{margin-top:0}.form label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px}.form textarea{min-height:75px}.form input,.form textarea{margin-bottom:2px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.lockscreen{max-width:390px;margin:12vh auto;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-align:center}.lockscreen .logo{margin:0 auto 15px}.lockscreen input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);margin:14px 0}.notice{color:var(--muted);font-size:12px;margin-top:16px}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:10px 16px;border-radius:10px;display:none}.pre{white-space:pre-wrap;word-break:break-word}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+@media(max-width:700px){.shell{margin:18px auto}.layout{grid-template-columns:1fr}.side{padding:12px}.side h3,.nav{display:none}.detail{padding:18px}#groups{display:flex;flex-wrap:wrap;gap:6px}#groups .nav{display:block;background:var(--bg)}#groups .nav.active{background:var(--soft)}}
+</style>
+</head>
+<body>
+<div id="locked" class="lockscreen">
+  <div class="logo">◆</div>
+  <h1>PocketVault</h1>
+  <p id="lockintro" style="color:var(--muted)">Unlock your encrypted vault</p>
+  <div id="setupinfo" class="hidden" style="text-align:left;background:var(--soft);padding:14px;border-radius:10px;margin:18px 0">
+    <strong>About your master password</strong>
+    <p style="font-size:13px;line-height:1.5">Your master password encrypts and protects your entire vault. You'll need it every time you open PocketVault.</p>
+    <p style="font-size:13px;line-height:1.5"><strong>Important:</strong> There is no password recovery. If you forget your master password, you will permanently lose access to your saved passwords and notes.</p>
+    <p style="font-size:13px;line-height:1.5;margin-bottom:0">You will also receive a one-time <strong>Secret Key</strong>. Keep it somewhere safe and separate: it is needed to open your vault on another device.</p>
+  </div>
+  <input id="master" type="password" placeholder="Master password" autocomplete="new-password">
+  <input id="masterconfirm" type="password" placeholder="Confirm master password" autocomplete="new-password" class="hidden">
+  <input id="skinput" type="text" placeholder="Secret Key (XXXX-XXXX-…)" autocomplete="off" spellcheck="false" class="hidden">
+  <button id="unlock" style="width:100%">Unlock</button>
+  <p id="lockerror" class="notice"></p>
+  <button class="ghost" id="lockset" style="width:100%;margin-top:6px">Vault settings</button>
+  <p class="notice">Your vault is encrypted and stored locally.</p>
+</div>
+<div id="app" class="shell hidden">
+  <header class="top"><div class="logo">◆</div><h1>PocketVault</h1><span class="right"></span><button class="secondary" id="lock">Lock</button></header>
+  <div class="layout">
+    <aside class="panel side">
+      <input id="search" class="search" placeholder="Search passwords…">
+      <h3>Library</h3><div id="groups"></div>
+      <div style="margin-top:18px"><button class="secondary" id="settings" style="width:100%">Vault settings</button></div>
+    </aside>
+    <main class="panel">
+      <div id="listview">
+        <div class="mainhead"><h2 id="listtitle">All Passwords</h2><button id="add">＋ Add</button></div>
+        <div id="entries" class="entries"></div>
+      </div>
+      <div id="detailview" class="hidden">
+        <div class="mainhead"><button class="ghost" id="back">‹ Back</button><button class="secondary" id="edit">Edit</button></div>
+        <div class="detail" id="detail"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="editor" class="modal"><div class="dialog"><h2 id="editor-title">New Password</h2><div class="form">
+<label>Title</label><input id="f-title" placeholder="e.g. GitHub">
+<label>Website</label><input id="f-website" placeholder="https://example.com">
+<label>Group</label><input id="f-group" list="grouplist" maxlength="40" placeholder="e.g. Work" autocomplete="off"><datalist id="grouplist"></datalist>
+<label>Username</label><input id="f-username" autocomplete="off">
+<label>Password</label><div class="value"><input id="f-password" type="password" autocomplete="new-password"><button type="button" class="secondary" id="generate">Generate</button></div>
+<label>Notes</label><textarea id="f-notes"></textarea>
+</div><div class="dialogfoot"><button class="ghost" id="cancel">Cancel</button><button id="save">Save</button></div></div></div>
+<div id="settingsmodal" class="modal"><div class="dialog"><h2>Vault settings</h2><div class="form">
+<label>Vault storage name</label><input id="vaultpath" placeholder="default">
+<p class="notice">Change this while the vault is locked. Each name is a separate encrypted vault stored in this browser.</p>
+<label>Script fingerprint (SHA-256)</label><div class="notice mono" id="fp" style="margin-top:0"></div>
+</div><div class="dialogfoot" style="justify-content:space-between"><div><button class="secondary" id="export">Export full vault</button><button class="secondary" id="import">Import</button><button class="danger" id="reset">Reset vault</button><input id="importfile" type="file" accept=".pv,application/octet-stream" class="hidden"></div><div><button class="ghost" id="settingscancel">Close</button><button id="pathsave">Save location</button></div></div></div></div>
+<div id="kitmodal" class="modal"><div class="dialog"><h2>Save your Secret Key</h2>
+<p class="notice" style="margin-top:0">This key is shown only once. Together with your master password it protects your vault, and you need it to open the vault on a new device. Store it separately from your master password.</p>
+<div class="form"><input id="kitkey" readonly class="mono"></div>
+<div class="dialogfoot"><button class="secondary" id="kitdl">Download emergency kit</button><button id="kitdone">I've saved it</button></div></div></div>
+<div id="toast" class="toast"></div>
+<script id="code">
+const ITER=600000,MINI=300000,MAXI=5000000,A="0123456789ABCDEFGHJKMNPQRSTVWXYZ",MASK="\u2022".repeat(12);
+const enc=new TextEncoder(),$=id=>document.getElementById(id);
+const b64=u=>{let s="";new Uint8Array(u).forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else e.setAttribute(k,a[k])}e.append(...c);return e};
+/* ---- Secret Key ---- */
+function skNew(){const b=crypto.getRandomValues(new Uint8Array(20));let bits=0,v=0,s="";for(const x of b){v=((v<<8)|x)&0xfff;bits+=8;while(bits>=5){s+=A[(v>>>(bits-5))&31];bits-=5}}return s}
+const skFmt=s=>s.match(/.{4}/g).join("-");
+function skParse(t){const s=String(t||"").toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/[^0-9A-Z]/g,"");if(s.length!==32||[...s].some(c=>!A.includes(c)))throw new Error("Invalid Secret Key");return s}
+/* ---- Crypto ---- */
+async function deriveKey(pw,salt,iter,sk){
+  const base=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,256));
+  const s=enc.encode(sk),ikm=new Uint8Array(bits.length+s.length);ikm.set(bits);ikm.set(s,bits.length);
+  const hk=await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveKey"]);
+  bits.fill(0);ikm.fill(0);s.fill(0);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt,info:enc.encode("pocketvault v2")},hk,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+const aad=f=>enc.encode(`pv2|${f.iter}|${f.salt}`);
+async function openEnv(f,pw,sk){
+  if(!f||f.pv!==2||!Number.isInteger(f.iter)||f.iter<MINI||f.iter>MAXI||typeof f.salt!=="string")throw new Error("Unsupported or unsafe vault file");
+  let salt,iv,ct;try{salt=unb64(f.salt);iv=unb64(f.iv);ct=unb64(f.ct)}catch{throw new Error("Unsupported or unsafe vault file")}
+  if(salt.length!==16||iv.length!==12)throw new Error("Unsupported or unsafe vault file");
+  const key=await deriveKey(pw,salt,f.iter,sk);
+  try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad(f)},key,ct);const entries=JSON.parse(new TextDecoder().decode(pt));if(!Array.isArray(entries))throw 0;return{key,salt,iter:f.iter,entries}}
+  catch{throw new Error("Incorrect master password or Secret Key")}
+}
+async function fingerprint(){const d=await crypto.subtle.digest("SHA-256",enc.encode($("code").textContent));return Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,"0")).join("")}
+/* ---- IndexedDB ---- */
+let dbp;const db=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open("pocketvault",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const kvGet=async k=>{const d=await db();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+const kvSet=async(k,v)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})};
+const kvDel=async k=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})};
+const getName=async()=>(await kvGet("name"))||"default";
+/* ---- State ---- */
+const st={key:null,salt:null,iter:ITER,sk:null,entries:[],name:"default",unlocked:false};
+let curGroup=null,selected=null,editing=null,firstTimeSetup=false,fails=0,idleT,hidT,cbT,kitSk=null;
+async function persist(){
+  const iv=crypto.getRandomValues(new Uint8Array(12)),f={pv:2,iter:st.iter,salt:b64(st.salt)};
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(f)},st.key,enc.encode(JSON.stringify(st.entries)));
+  const rec=await kvGet("vault:"+st.name);
+  await kvSet("vault:"+st.name,{cur:{...f,iv:b64(iv),ct:b64(ct)},prev:rec?.cur||null});
+}
+async function commit(next){const old=st.entries;st.entries=next;try{await persist()}catch(e){st.entries=old;throw e}}
+/* ---- UI helpers ---- */
+function toast(s,ms=2200){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",ms)}
+function download(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:"#";
+function resetIdleTimer(){clearTimeout(idleT);if(st.unlocked)idleT=setTimeout(()=>lockNow("Locked after inactivity."),5*60*1000)}
+["pointerdown","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,resetIdleTimer,{passive:true}));
+document.addEventListener("visibilitychange",()=>{clearTimeout(hidT);if(document.hidden&&st.unlocked)hidT=setTimeout(()=>lockNow("Locked while the tab was in the background."),60000)});
+function generatePassword(){const al="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+",lim=256-(256%al.length);let out="";while(out.length<24){for(const b of crypto.getRandomValues(new Uint8Array(48))){if(b<lim&&out.length<24)out+=al[b%al.length]}}$("f-password").value=out}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast("Copied (clears in 30s)");clearTimeout(cbT);cbT=setTimeout(()=>navigator.clipboard.writeText("").catch(()=>{}),30000)}catch{toast("Clipboard access unavailable")}}
+function lockNow(msg){
+  clearTimeout(idleT);clearTimeout(hidT);clearTimeout(cbT);
+  Object.assign(st,{key:null,salt:null,sk:null,entries:[],unlocked:false});selected=null;editing=null;kitSk=null;curGroup=null;
+  closeEditor();$("kitmodal").style.display="none";$("kitkey").value="";
+  $("app").classList.add("hidden");$("locked").classList.remove("hidden");
+  $("detailview").classList.add("hidden");$("listview").classList.remove("hidden");
+  $("detail").replaceChildren();$("entries").replaceChildren();$("groups").replaceChildren();$("search").value="";$("master").value="";
+  return refreshLock().then(()=>{$("lockerror").textContent=msg||"";$("master").focus()});
+}
+function showApp(){$("locked").classList.add("hidden");$("app").classList.remove("hidden");resetIdleTimer();renderList();backupReminder()}
+async function backupReminder(){try{const t=await kvGet("export:"+st.name);if(st.entries.length&&(!t||Date.now()-t>30*864e5))toast("Backup reminder: export your vault from Vault settings.",5000)}catch{}}
+function renderGroups(){
+  const cnt=new Map();let none=0;
+  st.entries.forEach(e=>{const g=(e.group||"").trim();if(g)cnt.set(g,(cnt.get(g)||0)+1);else none++});
+  const names=[...cnt.keys()].sort((a,b)=>a.localeCompare(b));
+  if((curGroup&&!cnt.has(curGroup))||(curGroup===""&&!none))curGroup=null;
+  const item=(label,key,n)=>{const d=h("div",{class:"nav"+(curGroup===key?" active":"")},label,h("span",{style:"float:right;color:var(--muted)"},String(n)));d.onclick=()=>{curGroup=key;renderList()};return d};
+  const items=[item("\u25a3 \u00a0 All Passwords",null,st.entries.length),...names.map(g=>item("\u25b8 \u00a0 "+g,g,cnt.get(g)))];
+  if(names.length&&none)items.push(item("\u25b8 \u00a0 Ungrouped","",none));
+  $("groups").replaceChildren(...items);
+  $("grouplist").replaceChildren(...names.map(g=>h("option",{value:g})));
+  $("listtitle").textContent=curGroup===null?"All Passwords":curGroup===""?"Ungrouped":curGroup;
+}
+function renderList(){renderGroups();const q=$("search").value.toLowerCase(),box=$("entries");
+  const list=st.entries.filter(e=>{const g=(e.group||"").trim();return(curGroup===null||g===curGroup)&&((e.title||"")+" "+(e.username||"")+" "+(e.website||"")+" "+g).toLowerCase().includes(q)});
+  if(!list.length){box.replaceChildren(h("div",{class:"empty"},"No passwords yet.",h("br"),h("br"),"Add your first password to get started."));return}
+  box.replaceChildren(...list.sort((a,b)=>a.title.localeCompare(b.title)).map(e=>{const sub=[e.username||e.website,curGroup===null&&e.group].filter(Boolean).join(" \u00b7 ");const d=h("div",{class:"entry"},h("div",{class:"glyph"},(e.title||"?")[0].toUpperCase()),h("div",{class:"meta"},h("strong",{},e.title||""),h("small",{},sub)));d.onclick=()=>openEntry(e.id);return d}))}
+function openEntry(id){selected=st.entries.find(e=>e.id===id);if(!selected)return;$("listview").classList.add("hidden");$("detailview").classList.remove("hidden");renderDetail()}
+function renderDetail(){const e=selected,field=(l,n)=>h("div",{class:"field"},h("label",{},l),n);
+  const un=h("input",{readonly:""});un.value=e.username||"";
+  const pw=h("input",{readonly:"",type:"text",autocomplete:"off"});pw.value=MASK;
+  const sb=h("button",{class:"secondary"},"Show");let shown=false;
+  sb.onclick=()=>{shown=!shown;pw.value=shown?e.password:MASK;sb.textContent=shown?"Hide":"Show"};
+  const cu=h("button",{class:"secondary"},"Copy");cu.onclick=()=>copyText(e.username||"");
+  const cp=h("button",{},"Copy");cp.onclick=()=>copyText(e.password||"");
+  const ed=h("button",{class:"secondary"},"Edit");ed.onclick=()=>openEditor(e);
+  const del=h("button",{class:"danger"},"Delete");del.onclick=deleteSelected;
+  $("detail").replaceChildren(h("h2",{},e.title),
+    field("Group",h("div",{},e.group||"\u2014")),field("Website",h("div",{},e.website?h("a",{href:safeUrl(e.website),target:"_blank",rel:"noopener noreferrer"},e.website):"—")),
+    field("Username",h("div",{class:"value"},un,cu)),field("Password",h("div",{class:"value"},pw,sb,cp)),
+    field("Notes",h("div",{class:"pre"},e.notes||"—")),h("div",{class:"actions"},ed,del))}
+function openEditor(e=null){editing=e;$("editor-title").textContent=e?"Edit Password":"New Password";["title","website","group","username","password","notes"].forEach(k=>$("f-"+k).value=e?.[k]||"");if(!e)$("f-group").value=curGroup||"";$("editor").style.display="flex"}
+function closeEditor(){$("editor").style.display="none";["title","website","group","username","password","notes"].forEach(k=>$("f-"+k).value="")}
+async function saveEntry(){const e={id:editing?.id||crypto.randomUUID(),title:$("f-title").value.trim(),website:$("f-website").value.trim(),group:$("f-group").value.trim(),username:$("f-username").value,password:$("f-password").value,notes:$("f-notes").value};
+  if(!e.title){toast("Title is required");return}
+  await commit(st.entries.some(x=>x.id===e.id)?st.entries.map(x=>x.id===e.id?e:x):[...st.entries,e]);
+  closeEditor();renderList();if(selected){selected=st.entries.find(x=>x.id===e.id);if(selected)renderDetail()}toast("Saved")}
+async function deleteSelected(){if(!confirm("Delete this password?"))return;await commit(st.entries.filter(e=>e.id!==selected.id));selected=null;$("detail").replaceChildren();$("detailview").classList.add("hidden");$("listview").classList.remove("hidden");renderList();toast("Deleted")}
+/* ---- Lock screen ---- */
+async function refreshLock(){
+  st.name=await getName();const exists=!!(await kvGet("vault:"+st.name)),hasSk=!!(await kvGet("sk:"+st.name));
+  firstTimeSetup=!exists;
+  $("lockintro").textContent=firstTimeSetup?"Create your master password to protect your vault":"Unlock your encrypted vault";
+  $("setupinfo").classList.toggle("hidden",!firstTimeSetup);$("masterconfirm").classList.toggle("hidden",!firstTimeSetup);
+  $("skinput").classList.toggle("hidden",firstTimeSetup||hasSk);
+  $("master").placeholder=firstTimeSetup?"Create master password":"Master password";
+  $("master").autocomplete=firstTimeSetup?"new-password":"current-password";
+  $("unlock").textContent=firstTimeSetup?"Create encrypted vault":"Unlock";
+  $("masterconfirm").value="";$("skinput").value="";$("lockerror").textContent="";
+}
+async function doUnlock(pw,skText){
+  const name=await getName(),rec=await kvGet("vault:"+name);st.name=name;
+  if(!rec){
+    const sk=skNew(),salt=crypto.getRandomValues(new Uint8Array(16));
+    Object.assign(st,{salt,iter:ITER,sk,key:await deriveKey(pw,salt,ITER,sk),entries:[],unlocked:true});
+    await kvSet("sk:"+name,sk);await persist();kitSk=sk;return "created"}
+  const stored=await kvGet("sk:"+name),sk=stored||skParse(skText);let res,rec2=false;
+  try{res=await openEnv(rec.cur,pw,sk)}catch(e){if(rec.prev){try{res=await openEnv(rec.prev,pw,sk);rec2=true}catch{}}if(!res)throw e}
+  if(!stored)await kvSet("sk:"+name,sk);
+  Object.assign(st,res,{sk,unlocked:true});return rec2?"recovered":"ok"}
+$("unlock").onclick=async()=>{
+  const pw=$("master").value;
+  if(!pw){$("lockerror").textContent="Please enter your master password.";return}
+  if(firstTimeSetup){
+    if(pw!==$("masterconfirm").value){$("lockerror").textContent="The passwords do not match.";return}
+    if(pw.length<12){$("lockerror").textContent="Please choose a master password with at least 12 characters.";return}}
+  $("unlock").disabled=true;$("lockerror").textContent="Working…";
+  try{
+    if(fails)await sleep(Math.min(250*2**fails,8000));
+    const r=await doUnlock(pw,$("skinput").value);fails=0;
+    $("master").value="";$("masterconfirm").value="";$("skinput").value="";$("lockerror").textContent="";
+    if(r==="created"){$("kitkey").value=skFmt(kitSk);$("kitmodal").style.display="flex"}
+    else{showApp();if(r==="recovered")toast("Recovered from the previous saved copy.",5000)}
+  }catch(e){fails++;$("lockerror").textContent=e.message}
+  $("unlock").disabled=false};
+["master","masterconfirm","skinput"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("unlock").click()}));
+$("kitdl").onclick=()=>download("pocketvault-emergency-kit.txt",`PocketVault emergency kit\nVault: ${st.name}\nSecret Key: ${skFmt(kitSk)}\n\nKeep this file offline and separate from your master password.\nYou need BOTH to open your vault on a new device. There is no recovery.\n`);
+$("kitdone").onclick=()=>{kitSk=null;$("kitkey").value="";$("kitmodal").style.display="none";showApp()};
+$("lock").onclick=()=>lockNow();
+$("add").onclick=()=>openEditor();$("generate").onclick=generatePassword;$("cancel").onclick=closeEditor;$("save").onclick=()=>saveEntry().catch(e=>toast(e.message));
+$("back").onclick=()=>{$("detail").replaceChildren();$("detailview").classList.add("hidden");$("listview").classList.remove("hidden");selected=null};$("edit").onclick=()=>openEditor(selected);
+$("search").oninput=renderList;
+$("settings").onclick=async()=>{await lockNow();$("vaultpath").value=await getName();$("fp").textContent=await fingerprint();$("settingsmodal").style.display="flex"};
+$("lockset").onclick=$("settings").onclick;
+$("settingscancel").onclick=()=>$("settingsmodal").style.display="none";
+$("pathsave").onclick=async()=>{try{const n=$("vaultpath").value.trim();if(!/^[\w .-]{1,40}$/.test(n))throw new Error("Use 1-40 letters, numbers, spaces, . _ -");await kvSet("name",n);await refreshLock();$("settingsmodal").style.display="none";toast("Vault location saved")}catch(e){toast(e.message)}};
+$("export").onclick=async()=>{try{const rec=await kvGet("vault:"+await getName());if(!rec)throw new Error("No vault to export");download("pocketvault.pv",JSON.stringify(rec.cur));await kvSet("export:"+await getName(),Date.now());toast("Encrypted vault exported (Secret Key not included)",3500)}catch(e){toast(e.message)}};
+$("reset").onclick=async()=>{try{
+  const n=await getName();
+  if(prompt(`This permanently deletes the vault "${n}" and its Secret Key from this browser. Export a backup first if you need it.\n\nType RESET to confirm:`)!=="RESET")return;
+  await kvDel("vault:"+n);await kvDel("sk:"+n);await kvDel("export:"+n);
+  await refreshLock();$("settingsmodal").style.display="none";toast("Vault reset. Create a new master password.",4000)
+}catch(e){toast(e.message)}};
+$("import").onclick=()=>$("importfile").click();
+$("importfile").onchange=async()=>{const f=$("importfile").files[0];$("importfile").value="";if(!f)return;
+  try{
+    const name=await getName();if(await kvGet("vault:"+name)&&!confirm("This replaces the current vault in this browser. Continue?"))return;
+    const pw=prompt("Enter the imported vault's master password:");if(pw===null)return;
+    const sk=skParse(prompt("Enter the vault's Secret Key:"));
+    let env;try{env=JSON.parse(await f.text())}catch{throw new Error("Not a valid vault file")}
+    await openEnv(env,pw,sk);await kvSet("vault:"+name,{cur:env,prev:null});await kvSet("sk:"+name,sk);await refreshLock();toast("Vault imported. Unlock it to continue.")
+  }catch(e){toast(e.message)}};
+(async()=>{
+  try{
+    if(!window.crypto||!crypto.subtle||!window.indexedDB)throw new Error("Web Crypto or IndexedDB unavailable (use https or localhost)");
+    navigator.storage?.persist?.().catch(()=>{});
+    await refreshLock();
+  }catch(e){$("lockerror").textContent=e.message||"Could not check vault status."}
+  $("master").focus();
+})();
+</script>
+</body>
+</html>
